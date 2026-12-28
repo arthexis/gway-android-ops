@@ -1,0 +1,8 @@
+- name: Require the disposable local rehearsal
+  ansible.builtin.assert:
+    that:
+      - inventory_hostname == 'localhost'
+      - ansible_connection == 'local'
+      - lab is match('^/tmp/android-ops-lab[.][a-zA-Z0-9]{8}$')
+      - lab == (playbook_dir | dirname)
+      - revision is match('^[0-9a-f]{40}$')
