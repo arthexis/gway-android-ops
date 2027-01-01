@@ -1,0 +1,14 @@
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.import_tasks: check.yml
+    - name: Verify the revision before restoring the prior manifest
+      ansible.builtin.assert:
+        that:
+          - (lookup('file', lab ~ '/providers/android.json') | from_json).revision == revision
+    - name: Restore the previous lab registration atomically
+      ansible.builtin.copy:
+        src: "{{ lab }}/prior"
+        dest: "{{ lab }}/providers/android.json"
+        mode: "0600"

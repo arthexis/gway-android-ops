@@ -1,0 +1,422 @@
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read USB device, screen state, lock state and rotation; no serial returned.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "status"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read release ledger, verified installation receipt, current GitHub release, pending Android changes and coordinator operations; never advances a release or uses USB.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "release_status"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read bounded, password-redacted visible elements and state flags.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "ui_tree"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Recognize a reviewed screen and suggest a route; never performs actions.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "enum": [
+            "developer_options",
+            "settings",
+            "settings_search",
+            "settings_search_results"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "navigation_model"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Capture one JPEG preview with structured coordinate metadata; may contain private data.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "capture"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Tap one validated on-screen coordinate.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "name": "tap"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Swipe between on-screen coordinates in 100-1000 ms.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "maximum": 1000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "x1": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "x2": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y1": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y2": {
+          "maximum": 4095,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "duration_ms"
+      ],
+      "type": "object"
+    },
+    "name": "swipe"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Press a basic navigation key; cannot unlock a locked screen.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "enum": [
+            "BACK",
+            "HOME",
+            "ENTER",
+            "WAKEUP",
+            "SLEEP"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "name": "key"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Type up to 80 non-secret ASCII characters; never use for passwords or tokens.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
+    "name": "text"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Tap one uniquely identified enabled, clickable UI node.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expect_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "expect_state": {
+          "enum": [
+            "present",
+            "absent",
+            "checked",
+            "selected",
+            "focused",
+            "enabled"
+          ],
+          "type": "string"
+        },
+        "resource_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "wait_ms": {
+          "maximum": 800,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "resource_id"
+      ],
+      "type": "object"
+    },
+    "name": "tap_target"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read a bounded settled-state condition without touching the device.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "present",
+            "absent",
+            "checked",
+            "selected",
+            "focused",
+            "enabled"
+          ],
+          "type": "string"
+        },
+        "wait_ms": {
+          "maximum": 800,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "resource_id",
+        "state"
+      ],
+      "type": "object"
+    },
+    "name": "wait_ui"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Preview one approved, immutable Android scenario.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "enum": [
+            "developer-options-from-search-v1",
+            "developer-options-observation-v1",
+            "home-screen-stability-v1",
+            "home-screen-stability-v2",
+            "usb-readiness-v1"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id"
+      ],
+      "type": "object"
+    },
+    "name": "scenario_preview"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Run one approved scenario. Action scenarios require a fresh stable lowercase 32-hex operation_id; reconcile that same ID on uncertainty, never replay input.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "maxLength": 32,
+          "minLength": 32,
+          "type": "string"
+        },
+        "scenario_id": {
+          "enum": [
+            "developer-options-from-search-v1",
+            "developer-options-observation-v1",
+            "home-screen-stability-v1",
+            "home-screen-stability-v2",
+            "usb-readiness-v1"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenario_id"
+      ],
+      "type": "object"
+    },
+    "name": "scenario_run"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read a stable scenario operation ID and its durable status; never executes.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "maxLength": 32,
+          "minLength": 32,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id"
+      ],
+      "type": "object"
+    },
+    "name": "scenario_status"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": false
+    },
+    "description": "Acknowledge an unresolved operation after verifying a reviewed physical screen; never replays it.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_screen": {
+          "enum": [
+            "developer_options",
+            "settings",
+            "settings_search",
+            "settings_search_results"
+          ],
+          "type": "string"
+        },
+        "operation_id": {
+          "maxLength": 32,
+          "minLength": 32,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation_id",
+        "expected_screen"
+      ],
+      "type": "object"
+    },
+    "name": "scenario_reconcile"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "readOnlyHint": true
+    },
+    "description": "Read a private sanitized receipt by opaque id.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "receipt_id": {
+          "maxLength": 32,
+          "minLength": 32,
+          "type": "string"
+        }
+      },
+      "required": [
+        "receipt_id"
+      ],
+      "type": "object"
+    },
+    "name": "scenario_result"
+  }
+]

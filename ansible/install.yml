@@ -1,0 +1,24 @@
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - ansible.builtin.import_tasks: check.yml
+    - name: Stage the exact host modules and offline discovery probe
+      ansible.builtin.copy:
+        src: "{{ lab }}/{{ item }}"
+        dest: "{{ lab }}/{{ revision }}/"
+        mode: preserve
+      loop:
+        - gway_android_ops
+        - tests/catalog_probe.py
+        - tests/catalog.json
+    - name: Resolve real interpreter path
+      ansible.builtin.command:
+        argv: ["{{ ansible_python_interpreter }}", "-c", "import os,sys;print(os.path.realpath(sys.executable))"]
+      register: interpreter
+      changed_when: false
+    - name: Register a v1 manifest only under the temporary root
+      ansible.builtin.copy:
+        dest: "{{ lab }}/providers/android.json"
+        mode: "0600"
+        content: "{{ {'source_id':'android','revision':revision,'executable':interpreter.stdout,'argv':[interpreter.stdout,'-I','-B',lab ~ '/' ~ revision ~ '/catalog_probe.py']} | to_json }}\n"
